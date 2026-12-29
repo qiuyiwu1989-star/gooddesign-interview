@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>企业需求访谈 · 小好 · 好设计馆</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22dg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23C7D0FE%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237B80FF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M8.5%206.5h6.5a9%209%200%200%201%200%2018h-2.6l-3.9%203.6v-3.6z%22%20fill%3D%22%231B1840%22%20stroke%3D%22url%28%23dg%29%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12.2%2015.5l3.6-2.4%203.4%202.4%22%20fill%3D%22none%22%20stroke%3D%22%23C7D0FE%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%2212.2%22%20cy%3D%2215.5%22%20r%3D%221.5%22%20fill%3D%22%23C7D0FE%22%2F%3E%3Ccircle%20cx%3D%2215.8%22%20cy%3D%2213.1%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2219.2%22%20cy%3D%2215.5%22%20r%3D%221.5%22%20fill%3D%22%23C7D0FE%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="touch.css">
+</head>
+<body>
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+<div class="app" id="app">
+  <header class="top">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C7D0FE"/><stop offset="1" stop-color="#7B80FF"/></linearGradient></defs><path d="M8.5 6.5h6.5a9 9 0 0 1 0 18h-2.6l-3.9 3.6v-3.6z" fill="rgba(123,128,255,.16)" stroke="url(#dg)" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.2 15.5l3.6-2.4 3.4 2.4" fill="none" stroke="#C7D0FE" stroke-width="1" opacity=".7"/><circle cx="12.2" cy="15.5" r="1.5" fill="#C7D0FE"/><circle cx="15.8" cy="13.1" r="1.5" fill="#fff"/><circle cx="19.2" cy="15.5" r="1.5" fill="#C7D0FE"/></svg></div>
+    <div class="ttl"><b>企业需求访谈</b></div>
+    <div class="mets" aria-label="本场实时数据">
+      <div class="met" data-mc="#ECEEFF"><span>本轮用时</span><b id="m-time">00:00</b></div>
+      <div class="met tok" data-mc="#B9A3FF"><span>模型 Token</span><b id="m-tok">0</b><canvas id="spark" width="120" height="22" aria-hidden="true"></canvas></div>
+      <div class="met" data-mc="#C7D0FE"><span>思考字数</span><b id="m-think">0</b></div>
+      <div class="met" data-mc="#7B9CFF"><span>推理轮次</span><b id="m-round">0</b></div>
+      <div class="met" data-mc="#4CC9F0"><span>工具调用</span><b id="m-tool">0</b></div>
+      <div class="met" data-mc="#F7C948"><span>联想候选</span><b id="m-cand">0</b></div>
+      <div class="met" data-mc="#3DD6A3"><span>已读档案</span><b id="m-read">0</b></div>
+      <div class="met" data-mc="#2EC4B6"><span>核对证据</span><b id="m-ev">0</b></div>
+      <div class="met" data-mc="#C084FC"><span>方法比对</span><b id="m-meth">0</b></div>
+      <div class="met" data-mc="#F472B6"><span>需求点</span><b id="m-need">0</b></div>
+    </div>
+    <div class="ctl" aria-label="访谈操作">
+      <button type="button" class="touchOnly" id="t-panel">本场资料</button>
+      <button type="button" class="touchOnly" id="t-speak" aria-label="自动播报" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg><span>播报开</span></button>
+      <button type="button" id="r-quick" hidden>访谈报告</button>
+      <button type="button" id="t-full" aria-label="切换全屏" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><span>全屏</span></button>
+      <button id="iv-history" type="button" aria-label="历史访谈" aria-haspopup="dialog" title="历史访谈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg><span>历史访谈</span></button>
+      <button type="button" id="c-new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>新访谈 <kbd>N</kbd></button>
+      <button type="button" aria-label="使用说明" id="c-help">讲解员 <kbd>H</kbd></button>
+    </div>
+  </header>
+
+  <section class="panel talk" aria-label="对话">
+    <div class="who"><canvas id="ava" width="260" height="280" aria-hidden="true"></canvas><div><b>小好</b><small>企业创新顾问 · <span id="dsub">等待企业介绍</span></small></div><span class="st" id="dstate">待命</span></div>
+    <div class="subs" id="subs" aria-live="polite">
+      <div class="say d"><small>小好</small>你好，我是小好。请介绍一下你的企业，以及现在最想解决的问题。我会从好设计的获奖项目和设计方法里，找能迁移给你的做法。</div>
+    </div>
+    <button type="button" id="iv-continue" hidden>继续上次访谈</button>
+    <div class="asks" id="asks"></div>
+    <div class="touchOnly recorder">
+      <button type="button" id="t-hold" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg><span>按住说话</span></button>
+      <button type="button" id="t-record" title="点一次录音，再点结束，核对后手动发送" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg><span>点按录音</span></button>
+      <button type="button" id="t-cancel" hidden>取消</button>
+    </div>
+    <form class="input" id="form" autocomplete="off">
+      <div class="mic" id="mic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <label class="sr" for="q">访谈内容</label>
+      <textarea id="q" rows="1" maxlength="6000" placeholder="按住 空格 说话，或在这里打字，Enter 发送"></textarea>
+      <button class="touchOnly" id="t-dismiss" type="button" aria-label="收起键盘"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M6 7h.5M10 7h.5M14 7h.5M18 7h.5M8 12h8M9 19l3 2 3-2"/></svg></button>
+      <button class="touchOnly" id="t-send" type="submit" disabled>发送</button>
+    </form>
+    <div class="hintline" id="hint">按住 <kbd>空格</kbd> 说话 · <kbd>Enter</kbd> 发送 · <kbd>Esc</kbd> 清除</div>
+  </section>
+
+  <section class="panel map" aria-label="知识星图">
+    <canvas id="cv"></canvas>
+    <div class="cap"><b id="phase">知识星图 · 待命</b><span id="phaseSub">选择节点查看项目或方法</span></div>
+    <div class="legend" id="legend"></div>
+    <div class="thinkbadge" id="think">深度思考中 · 已思考 <span id="thinkN">0</span> 字</div>
+    <div class="tip" id="tip" hidden></div>
+    <aside class="float" id="float" hidden aria-live="polite"><header><b>小好的新判断</b><button type="button" class="x" data-close="float" aria-label="关闭">×</button></header><div id="floatBody"></div><button type="button" class="pill sm" id="floatOpen">看完整报告 <kbd>V</kbd></button></aside>
+    <button type="button" class="openrep" id="openRep" hidden>查看访谈报告 <kbd>V</kbd></button>
+  </section>
+
+  <aside class="side">
+    <section class="panel need"><h2><i></i>需求摘要</h2>
+      <dl><dt>节奏</dt><dd id="n-eng"><span class="ph">看对方怎么说</span></dd><dt>需求</dt><dd id="n-need"><span class="ph">等企业开口</span></dd><dt>功能</dt><dd id="n-fn"></dd><dt>待确认</dt><dd id="n-q"></dd></dl>
+      <div class="bar"><i id="n-bar"></i></div><small class="mute">输出形式：<span id="n-mode">—</span>（信息越完整，从初诊到部分章节再到完整报告）</small>
+    </section>
+    <section class="panel srcs"><h2><i></i>知识来源 <span class="h2r" id="srcN"></span></h2>
+      <ul class="srcl" id="srcs"><li class="ph">访谈中引用的项目和方法会显示在这里</li></ul>
+    </section>
+    <section class="panel chainp"><h2><i></i>推理链</h2>
+      <ol class="chain" id="chain">
+        <li>已知需求<small>企业说了什么</small></li><li>功能抽象<small>剥掉行业外壳，找到要解决的功能</small></li>
+        <li>跨行业来源<small>从获奖项目里找做过同类功能的</small></li><li>迁移判断<small>可迁移什么、不能照搬什么</small></li><li>形成建议<small>有依据的方向与待验证条件</small></li>
+      </ol>
+    </section>
+    <section class="panel grow"><h2><i></i>访谈报告 <button type="button" class="h2r h2b" id="repOpen"><kbd>V</kbd> 查看全文</button></h2><ul class="rep" id="rep"><li class="ph">随访谈更新建议与依据</li></ul></section>
+  </aside>
+
+  <footer class="stream"><b>访谈动态</b><span class="live" id="live" hidden></span><ul id="stream"><li>等待企业介绍</li></ul></footer>
+</div>
+
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<div class="sheet" id="report" role="dialog" aria-modal="true" aria-label="完整报告" hidden><div class="sheet-in">
+  <header><b id="r-title">企业需求访谈报告</b><span class="acts"><button type="button" class="pill sm ghost" id="r-pdf">导出 PDF <kbd>E</kbd></button><button type="button" class="x" data-close="report" aria-label="关闭">×</button></span></header>
+  <div class="reader-grid"><nav id="r-nav" aria-label="报告目录"></nav><div id="r-body" tabindex="0" role="region" aria-label="访谈报告正文"></div></div>
+</div></div>
+
+<div class="sheet" id="help" role="dialog" aria-label="讲解员快捷键" hidden><div class="sheet-in small">
+  <header><b>讲解员快捷键（非触摸屏）</b><button type="button" class="x" data-close="help" aria-label="关闭">×</button></header>
+  <dl class="keys">
+    <dt><kbd>空格</kbd> 按住</dt><dd>说话；松开后识别的文字进入字幕，3 秒后自动发送（<kbd>Esc</kbd> 取消）</dd>
+    <dt><kbd>Enter</kbd></dt><dd>发送已输入的文字</dd>
+    <dt><kbd>V</kbd></dt><dd>查看完整报告（<kbd>↑</kbd><kbd>↓</kbd> 滚动）</dd>
+    <dt><kbd>S</kbd></dt><dd>自动语音播报（一问一答）：<b id="k-speak">开</b></dd>
+    <dt><kbd>E</kbd></dt><dd>导出 PDF</dd>
+    <dt><kbd>N</kbd></dt><dd>开始新访谈</dd>
+    <dt><kbd>P</kbd></dt><dd>暂停 / 继续星图动画</dd>
+    <dt><kbd>L</kbd></dt><dd>切换布局：<b id="k-layout">自动</b></dd>
+    <dt><kbd>I</kbd> / <kbd>F</kbd></dt><dd>待机画面 / 全屏</dd>
+  </dl>
+  <p class="mute">链接：<span id="k-link">开始访谈后生成</span></p>
+</div></div>
+
+<div class="idle" id="idle" hidden><div><h1>说出你的企业和难题</h1><p>按住 <kbd>空格</kbd> 说话，小好 会从获奖项目和设计方法里找到能迁移给你的做法</p><div class="facts" id="facts"></div></div></div>
+<div class="sheet" id="restart" role="dialog" aria-labelledby="restart-title" hidden><div class="sheet-in small">
+  <header><b id="restart-title">开始新访谈？</b><button class="x" type="button" aria-label="关闭" data-close="restart">×</button></header>
+  <p>已保存的轮次可从历史访谈继续。未开始访谈的草稿会清空。</p>
+  <div class="restart-actions"><button class="pill ghost" data-close="restart">继续当前访谈</button><button class="pill" id="t-new">开始新访谈</button></div>
+</div></div>
+<dialog id="visit-layer" aria-labelledby="visit-title">
+ <div class="iv-surface">
+  <header><strong id="visit-title"></strong><button id="visit-close" type="button">返回访谈</button></header>
+  <div id="visit-content" tabindex="0"></div>
+ </div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<section class="print-doc" id="printDoc" aria-hidden="true"></section>
+
+<script type="module" src="entry.js"></script>
+</body>
+</html>

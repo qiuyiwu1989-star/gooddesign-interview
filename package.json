@@ -1,0 +1,17 @@
+{
+  "name": "gooddesign-interview",
+  "version": "1.0.0",
+  "description": "好设计馆 · 企业需求访谈",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}
